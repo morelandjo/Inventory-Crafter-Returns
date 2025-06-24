@@ -42,19 +42,22 @@ public class InventoryCrafter {
 	private void setup(final FMLCommonSetupEvent event) {
 		// Setup is now handled via event subscription for networking
 	}
-	
-	public static boolean hasCraftingTable(Player player) {
+		public static boolean hasCraftingTable(Player player) {
 		boolean requireTable = Config.COMMON.requireCraftingTable.get();
 		
 		if (!requireTable) {
 			return true;
 		}
 		
-		boolean hasTable = player.getInventory().items.stream()
-			.anyMatch(stack -> !stack.isEmpty() && (
-				stack.is(ModItemTags.CRAFTING_TABLE) || 
-				stack.is(net.minecraft.world.item.Items.CRAFTING_TABLE)
-			));
+		boolean hasTable = false;
+		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+			var stack = player.getInventory().getItem(i);
+			if (!stack.isEmpty() && (stack.is(ModItemTags.CRAFTING_TABLE) || 
+				stack.is(net.minecraft.world.item.Items.CRAFTING_TABLE))) {
+				hasTable = true;
+				break;
+			}
+		}
 		
 		return hasTable;
 	}
@@ -70,8 +73,7 @@ public class InventoryCrafter {
 		player.openMenu(new SimpleMenuProvider((containerId, inv, p) -> new PersistentCraftingMenu(containerId, inv, ContainerLevelAccess.create(p.level(), p.blockPosition())), CRAFTING_TABLE_TITLE));
 		System.out.println("InventoryCrafter: Menu opened successfully");
 	}
-	
-	@EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+		@EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 	public static class ClientModEvents {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
