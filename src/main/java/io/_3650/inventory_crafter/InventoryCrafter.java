@@ -11,9 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -28,6 +26,7 @@ public class InventoryCrafter {
 	
 	public InventoryCrafter(IEventBus modEventBus, ModContainer modContainer) {
 		modEventBus.addListener(this::setup);
+		modEventBus.addListener(io._3650.inventory_crafter.network.NetworkHandler::register);
 		
 		// Register config
 		modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC, "inventory_crafter-common.toml");
@@ -36,11 +35,18 @@ public class InventoryCrafter {
 		// Initialize client-side components on client
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			new InventoryCrafterClient(modEventBus);
+			modEventBus.addListener(this::clientSetup);
 		}
 	}
 	
 	private void setup(final FMLCommonSetupEvent event) {
 		// Setup is now handled via event subscription for networking
+	}
+	
+	private void clientSetup(final FMLClientSetupEvent event) {
+		event.enqueueWork(() -> {
+			// This will be called on the main thread during client setup
+		});
 	}
 		public static boolean hasCraftingTable(Player player) {
 		boolean requireTable = Config.COMMON.requireCraftingTable.get();
@@ -72,14 +78,5 @@ public class InventoryCrafter {
 		player.closeContainer();
 		player.openMenu(new SimpleMenuProvider((containerId, inv, p) -> new PersistentCraftingMenu(containerId, inv, ContainerLevelAccess.create(p.level(), p.blockPosition())), CRAFTING_TABLE_TITLE));
 		System.out.println("InventoryCrafter: Menu opened successfully");
-	}
-		@EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
-	public static class ClientModEvents {
-		@SubscribeEvent
-		public static void onClientSetup(FMLClientSetupEvent event) {
-			event.enqueueWork(() -> {
-				// This will be called on the main thread during client setup
-			});
-		}
 	}
 }

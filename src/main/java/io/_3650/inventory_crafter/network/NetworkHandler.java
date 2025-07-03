@@ -1,17 +1,12 @@
 package io._3650.inventory_crafter.network;
 
-import io._3650.inventory_crafter.InventoryCrafter;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-@EventBusSubscriber(modid = InventoryCrafter.MOD_ID)
 public class NetworkHandler {
 
-	@SubscribeEvent
 	public static void register(RegisterPayloadHandlersEvent event) {
 		System.out.println("InventoryCrafter: Registering network packets");
 		PayloadRegistrar registrar = event.registrar("1");

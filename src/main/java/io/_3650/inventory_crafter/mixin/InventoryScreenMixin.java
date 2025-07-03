@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -49,19 +50,21 @@ public abstract class InventoryScreenMixin<T extends AbstractContainerMenu> exte
 			}		})
 		.bounds(buttonX, buttonY, 20, 18)
 		.build(builder -> new Button(builder) {
-			@Override			protected void renderWidget(net.minecraft.client.gui.GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+			@Override
+			protected void renderWidget(net.minecraft.client.gui.GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 				int x = getX();
 				int y = getY();
 				boolean hovered = isHoveredOrFocused();
 				
 				// Debug output
-				System.out.println("InventoryCrafter: Button render - x=" + x + ", y=" + y + ", hovered=" + hovered);
+				//System.out.println("InventoryCrafter: Button render - x=" + x + ", y=" + y + ", hovered=" + hovered);
 				
 				// Render the texture
 				try {
-					int textureY = hovered ? 19 : 0;
-					// Use the correct blit signature: button is 20x18, hover at y=19, sheet is 256x256
-					guiGraphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, InventoryCrafterClient.BUTTON, x, y, 0, textureY, 20, 18, 256, 256);
+					int textureY = hovered ? 19 : 0; // Normal at (0,0), hovered at (0,19) with 1px gap
+					// Use the correct blit method signature for Minecraft 1.21.6
+					// Parameters: render pipeline, texture, screen x, screen y, texture u, texture v, render width, render height, texture width, texture height
+					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, InventoryCrafterClient.BUTTON, x, y, 0, textureY, 20, 18, 256, 256);
 				} catch (Exception e) {
 					// Fallback rendering if texture fails
 					System.out.println("InventoryCrafter: Texture rendering failed: " + e.getMessage());
