@@ -33,7 +33,7 @@ public class InventoryCrafter {
 		modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC, "inventory_crafter-client.toml");
 		
 		// Initialize client-side components on client
-		if (FMLEnvironment.dist == Dist.CLIENT) {
+		if (FMLEnvironment.getDist() == Dist.CLIENT) {
 			new InventoryCrafterClient(modEventBus);
 			modEventBus.addListener(this::clientSetup);
 		}
