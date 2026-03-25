@@ -9,14 +9,14 @@
         "group": "Mod Development - inventory_crafter",
         "order": 0
       },
-      "projectName": "inventory_crafter",
+      "projectName": "inventory_crafter-Inventory-Crafter-Returns",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\clientRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -31,14 +31,14 @@
         "group": "Mod Development - inventory_crafter",
         "order": 1
       },
-      "projectName": "inventory_crafter",
+      "projectName": "inventory_crafter-Inventory-Crafter-Returns",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\dataRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\dataRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\dataRunVmArgs.txt",
-        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -53,14 +53,14 @@
         "group": "Mod Development - inventory_crafter",
         "order": 2
       },
-      "projectName": "inventory_crafter",
+      "projectName": "inventory_crafter-Inventory-Crafter-Returns",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\gameTestServerRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\gameTestServerRunVmArgs.txt",
-        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -75,14 +75,14 @@
         "group": "Mod Development - inventory_crafter",
         "order": 3
       },
-      "projectName": "inventory_crafter",
+      "projectName": "inventory_crafter-Inventory-Crafter-Returns",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\serverRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\Returns Mods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
+        "@D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dinventory_crafter%%D:\\MinecraftMods\\ReturnsMods\\Inventory Crafter Returns\\Inventory-Crafter-Returns\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
