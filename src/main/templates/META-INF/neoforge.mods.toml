@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="${loader_version_range}"
+loaderVersion="[1,)"
 license="${mod_license}"
 issueTrackerURL="https://github.com/LegoMaster3650/Inventory-Crafter/issues"
 
@@ -20,7 +20,7 @@ config="inventory_crafter.mixins.json"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     mandatory=true
-    versionRange="${neo_version_range}"
+    versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 

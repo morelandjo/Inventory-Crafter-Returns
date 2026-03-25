@@ -5,12 +5,12 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io._3650.inventory_crafter.InventoryCrafter;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 public class ModKeybinds {
 
-	public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(ResourceLocation.fromNamespaceAndPath(InventoryCrafter.MOD_ID, "main"));
+	public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(InventoryCrafter.MOD_ID, "main"));
 
 	public static final KeyMapping INVENTORY_CRAFTING = createKeybind("inventory_crafting", InputConstants.KEY_V, CATEGORY);
 

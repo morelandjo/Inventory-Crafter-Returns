@@ -51,7 +51,7 @@ public abstract class InventoryScreenMixin<T extends AbstractContainerMenu> exte
 		.bounds(buttonX, buttonY, 20, 18)
 		.build(builder -> new Button(builder) {
 			@Override
-			protected void renderWidget(net.minecraft.client.gui.GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+			protected void extractContents(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
 				int x = getX();
 				int y = getY();
 				boolean hovered = isHoveredOrFocused();

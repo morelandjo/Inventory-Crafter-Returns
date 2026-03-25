@@ -3,14 +3,14 @@ package io._3650.inventory_crafter.client;
 import io._3650.inventory_crafter.InventoryCrafter;
 import io._3650.inventory_crafter.registry.config.Config;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 public class InventoryCrafterClient {
 	
-	public static final ResourceLocation BUTTON = ResourceLocation.fromNamespaceAndPath(InventoryCrafter.MOD_ID, "textures/gui/button.png");
+	public static final Identifier BUTTON = Identifier.fromNamespaceAndPath(InventoryCrafter.MOD_ID, "textures/gui/button.png");
 	public static Button inventoryButton;
 	static boolean buttonPendingReload = false;
 	
